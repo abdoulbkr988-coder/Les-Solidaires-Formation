@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Les Solidaires Formation – Accueil</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="#E8B84B" stroke-width="2.5"/>
+            <path d="M14 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#E8B84B" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="17" r="3.5" fill="#E8B84B"/>
+            <path d="M18 34h12M20 31h8" stroke="#E8B84B" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">Les Solidaires<br/><em>Formation</em></span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Accueil</a>
+        <a href="contact.html">Contact</a>
+        <a href="#inscription" class="btn-nav">S'inscrire</a>
+      </nav>
+      <button class="burger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Accueil</a>
+      <a href="contact.html">Contact</a>
+      <a href="#inscription">S'inscrire</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+      <div class="hero-circle c3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Centre de Formation Professionnelle</p>
+      <h1 class="hero-title">Ensemble,<br/><span>Bâtissons</span><br/>votre avenir.</h1>
+      <p class="hero-desc">Les Solidaires Formation vous accompagne vers l'excellence professionnelle avec des programmes adaptés à votre ambition et au marché de l'emploi d'aujourd'hui.</p>
+      <div class="hero-actions">
+        <a href="#inscription" class="btn-primary">Commencer maintenant</a>
+        <a href="#filieres" class="btn-ghost">Voir les filières</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stats-card sc1">
+        <span class="stat-num">1200+</span>
+        <span class="stat-label">Diplômés</span>
+      </div>
+      <div class="stats-card sc2">
+        <span class="stat-num">95%</span>
+        <span class="stat-label">Taux d'insertion</span>
+      </div>
+      <div class="stats-card sc3">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Filières</span>
+      </div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 5 L50 28 L75 28 L55 44 L63 68 L40 54 L17 68 L25 44 L5 28 L30 28 Z" fill="#E8B84B" opacity="0.15"/>
+          <path d="M40 12 L48 30 L68 30 L53 42 L59 62 L40 50 L21 62 L27 42 L12 30 L32 30 Z" fill="#E8B84B" opacity="0.3"/>
+        </svg>
+        <span>Excellence<br/>& Solidarité</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p class="section-eyebrow">Qui sommes-nous</p>
+          <h2 class="section-title">Un centre au service<br/>de votre réussite</h2>
+          <p>Fondé sur les principes de solidarité, d'équité et d'excellence, <strong>Les Solidaires Formation</strong> est un centre d'apprentissage dédié à l'épanouissement professionnel de chaque apprenant, quels que soient son parcours et ses origines.</p>
+          <p>Nos formateurs expérimentés et nos partenaires entreprises garantissent une formation ancrée dans la réalité du marché, avec un accompagnement personnalisé du début jusqu'à l'insertion professionnelle.</p>
+          <div class="about-badges">
+            <span class="badge">✓ Certifié Ministère</span>
+            <span class="badge">✓ Formateurs experts</span>
+            <span class="badge">✓ Suivi personnalisé</span>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="av-card main-card">
+            <div class="av-icon">🎓</div>
+            <h3>Notre mission</h3>
+            <p>Former des professionnels compétents, autonomes et solidaires, prêts à contribuer positivement à leur communauté et à l'économie nationale.</p>
+          </div>
+          <div class="av-card side-card">
+            <div class="av-icon">🌟</div>
+            <h3>Notre vision</h3>
+            <p>Devenir le centre de référence en formation professionnelle, reconnu pour la qualité et l'impact social de nos programmes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALEURS -->
+  <section class="valeurs" id="valeurs">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Ce qui nous guide</p>
+        <h2 class="section-title">Nos Valeurs</h2>
+      </div>
+      <div class="valeurs-grid">
+        <div class="valeur-card reveal" style="--delay:0s">
+          <div class="valeur-number">01</div>
+          <div class="valeur-icon">🤝</div>
+          <h3>Solidarité</h3>
+          <p>Nous croyons en la force du collectif. Chaque apprenant est soutenu par une communauté bienveillante et des formateurs dévoués.</p>
+        </div>
+        <div class="valeur-card reveal" style="--delay:0.1s">
+          <div class="valeur-number">02</div>
+          <div class="valeur-icon">🏆</div>
+          <h3>Excellence</h3>
+          <p>Nous visons le plus haut niveau de qualité dans chaque programme, chaque cours, chaque interaction avec nos apprenants.</p>
+        </div>
+        <div class="valeur-card reveal" style="--delay:0.2s">
+          <div class="valeur-number">03</div>
+          <div class="valeur-icon">⚖️</div>
+          <h3>Équité</h3>
+          <p>L'accès à la formation de qualité est un droit. Nos tarifs inclusifs et nos bourses garantissent l'égalité des chances.</p>
+        </div>
+        <div class="valeur-card reveal" style="--delay:0.3s">
+          <div class="valeur-number">04</div>
+          <div class="valeur-icon">💡</div>
+          <h3>Innovation</h3>
+          <p>Nos méthodes pédagogiques évoluent constamment pour rester en phase avec les exigences du marché et les nouvelles technologies.</p>
+        </div>
+        <div class="valeur-card reveal" style="--delay:0.4s">
+          <div class="valeur-number">05</div>
+          <div class="valeur-icon">🌱</div>
+          <h3>Engagement</h3>
+          <p>Nous nous engageons pleinement dans la réussite de chaque apprenant, de l'inscription jusqu'à l'insertion professionnelle durable.</p>
+        </div>
+        <div class="valeur-card reveal" style="--delay:0.5s">
+          <div class="valeur-number">06</div>
+          <div class="valeur-icon">🔗</div>
+          <h3>Réseau</h3>
+          <p>Des partenariats solides avec les entreprises locales et internationales ouvrent des portes concrètes à nos diplômés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILIÈRES -->
+  <section class="filieres" id="filieres">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Nos programmes</p>
+        <h2 class="section-title">Filières de Formation</h2>
+      </div>
+      <div class="filieres-grid">
+        <div class="filiere-card reveal" style="--delay:0s">
+          <div class="fil-icon">💻</div>
+          <h3>Informatique & Développement</h3>
+          <p>Développement web, mobile, bases de données, cybersécurité.</p>
+          <span class="fil-duree">12 mois</span>
+        </div>
+        <div class="filiere-card reveal" style="--delay:0.1s">
+          <div class="fil-icon">📊</div>
+          <h3>Gestion & Comptabilité</h3>
+          <p>Comptabilité générale, gestion financière, fiscalité et audit.</p>
+          <span class="fil-duree">10 mois</span>
+        </div>
+        <div class="filiere-card reveal" style="--delay:0.2s">
+          <div class="fil-icon">🏥</div>
+          <h3>Santé & Soins</h3>
+          <p>Aide-soignant, secrétariat médical, assistant de pharmacie.</p>
+          <span class="fil-duree">18 mois</span>
+        </div>
+        <div class="filiere-card reveal" style="--delay:0.3s">
+          <div class="fil-icon">📣</div>
+          <h3>Marketing & Communication</h3>
+          <p>Marketing digital, community management, publicité, relations publiques.</p>
+          <span class="fil-duree">8 mois</span>
+        </div>
+        <div class="filiere-card reveal" style="--delay:0.4s">
+          <div class="fil-icon">⚡</div>
+          <h3>Électricité & Énergie</h3>
+          <p>Électrotechnique, énergies renouvelables, domotique industrielle.</p>
+          <span class="fil-duree">12 mois</span>
+        </div>
+        <div class="filiere-card reveal" style="--delay:0.5s">
+          <div class="fil-icon">🍽️</div>
+          <h3>Hôtellerie & Restauration</h3>
+          <p>Cuisine, service, gestion d'établissement hôtelier.</p>
+          <span class="fil-duree">14 mois</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉMOIGNAGES -->
+  <section class="temoignages">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-eyebrow">Ce qu'ils disent</p>
+        <h2 class="section-title">Témoignages</h2>
+      </div>
+      <div class="temo-grid">
+        <div class="temo-card reveal">
+          <p class="temo-quote">"Les Solidaires Formation m'a donné les outils et la confiance nécessaires pour décrocher mon premier emploi en moins de 2 mois après ma formation."</p>
+          <div class="temo-author">
+            <div class="temo-avatar">
+                <img src="img/aicha.png" alt="">
+            </div>
+            <div>
+              <strong>Aïcha Mensah</strong>
+              <span>Développeuse Web – Diplômée 2023</span>
+            </div>
+          </div>
+        </div>
+        <div class="temo-card reveal" style="--delay:0.15s">
+          <p class="temo-quote">"Une équipe pédagogique exceptionnelle, des formations pratiques et un réseau professionnel qui m'a ouvert des portes insoupçonnées."</p>
+          <div class="temo-author">
+            <div class="temo-avatar">
+                <img src="img/coffi.png" alt="">
+            </div>
+            <div>
+              <strong>Koffi Sossou</strong>
+              <span>Comptable – Diplômé 2022</span>
+            </div>
+          </div>
+        </div>
+        <div class="temo-card reveal" style="--delay:0.3s">
+          <p class="temo-quote">"Je recommande vivement ce centre. La solidarité entre étudiants et formateurs crée une ambiance unique qui favorise vraiment l'apprentissage."</p>
+          <div class="temo-author">
+            <div class="temo-avatar">
+                <img src="img/Fatou.png" alt="">
+            </div>
+            <div>
+              <strong>Fatoumata Diallo</strong>
+              <span>Assistante médicale – Diplômée 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULAIRE D'INSCRIPTION -->
+  <section class="inscription" id="inscription">
+    <div class="container">
+      <div class="insc-layout">
+        <div class="insc-info reveal">
+          <p class="section-eyebrow">Rejoignez-nous</p>
+          <h2 class="section-title">Formulaire<br/>d'Inscription</h2>
+          <p>Remplissez le formulaire ci-contre pour démarrer votre parcours avec nous. Notre équipe vous contactera dans les 48h pour confirmer votre inscription.</p>
+          <ul class="insc-avantages">
+            <li>📌 Inscription sans frais cachés</li>
+            <li>📌 Réponse garantie sous 48h</li>
+            <li>📌 Entretien d'orientation offert</li>
+            <li>📌 Possibilité de financement</li>
+          </ul>
+        </div>
+        <div class="insc-form-wrapper reveal">
+          <form id="inscriptionForm" class="form-card" novalidate>
+            <h3 class="form-title">Votre Inscription</h3>
+
+            <div class="form-group">
+              <label for="nomPrenom">Nom et Prénom <span class="req">*</span></label>
+              <input type="text" id="nomPrenom" name="nomPrenom" placeholder="Ex : Jean Dupont" autocomplete="name"/>
+              <span class="err-msg" id="err-nomPrenom"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailInsc">Adresse Email <span class="req">*</span></label>
+              <input type="email" id="emailInsc" name="emailInsc" placeholder="votre@email.com" autocomplete="email"/>
+              <span class="err-msg" id="err-emailInsc"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="telephone">Numéro de Téléphone <span class="req">*</span></label>
+              <input type="tel" id="telephone" name="telephone" placeholder="+229 01 23 45 67 89" autocomplete="tel"/>
+              <span class="err-msg" id="err-telephone"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="filiere">Choix de Filière <span class="req">*</span></label>
+              <select id="filiere" name="filiere">
+                <option value="">-- Sélectionnez une filière --</option>
+                <option value="informatique">Informatique & Développement</option>
+                <option value="gestion">Gestion & Comptabilité</option>
+                <option value="sante">Santé & Soins</option>
+                <option value="marketing">Marketing & Communication</option>
+                <option value="electricite">Électricité & Énergie</option>
+                <option value="hotellerie">Hôtellerie & Restauration</option>
+              </select>
+              <span class="err-msg" id="err-filiere"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="dateNaissance">Date de Naissance <span class="req">*</span></label>
+              <input type="date" id="dateNaissance" name="dateNaissance"/>
+              <span class="err-msg" id="err-dateNaissance"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnInscription">
+              <span class="btn-text">Soumettre ma candidature</span>
+              <span class="btn-icon">→</span>
+            </button>
+
+            <div class="form-success" id="successInscription" style="display:none">
+              <div class="success-icon">✅</div>
+              <h4>Inscription reçue !</h4>
+              <p>Merci pour votre candidature. Notre équipe vous contactera sous 48h.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="logo-icon small">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="22" stroke="#E8B84B" stroke-width="2.5"/>
+                <path d="M14 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#E8B84B" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="24" cy="17" r="3.5" fill="#E8B84B"/>
+                <path d="M18 34h12M20 31h8" stroke="#E8B84B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="brand-name">Les Solidaires<br/><em>Formation</em></span>
+          </div>
+          <p>Ensemble, construisons votre avenir professionnel avec excellence et solidarité.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="#about">À propos</a>
+          <a href="#filieres">Filières</a>
+          <a href="#inscription">Inscription</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>📍 Cotonou, Bénin</p>
+          <p>📞 +229 01 XX XX XX XX</p>
+          <p>✉️ contact@solidairesformation.bj</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Les Solidaires Formation. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="server.js"></script>
+</body>
+</html>

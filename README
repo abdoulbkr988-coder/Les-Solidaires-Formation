@@ -1,0 +1,332 @@
+# 🎓 Les Solidaires Formation — Site Web
+
+> Site web officiel du centre de formation professionnelle **Les Solidaires Formation**, développé en HTML/CSS/JavaScript pur côté client et Node.js pur côté serveur (sans aucun framework).
+
+---
+
+## 📋 Table des matières
+
+- [Aperçu du projet](#aperçu-du-projet)
+- [Fonctionnalités](#fonctionnalités)
+- [Structure du projet](#structure-du-projet)
+- [Prérequis](#prérequis)
+- [Installation et démarrage](#installation-et-démarrage)
+- [Pages et routes](#pages-et-routes)
+- [Formulaires et validation](#formulaires-et-validation)
+- [API du serveur](#api-du-serveur)
+- [Stockage des données](#stockage-des-données)
+- [Sécurité](#sécurité)
+- [Technologies utilisées](#technologies-utilisées)
+
+---
+
+## Aperçu du projet
+
+Le site se compose de **deux pages** :
+
+| Page | URL | Description |
+|------|-----|-------------|
+| Accueil | `http://localhost:3000/` | Présentation du centre + formulaire d'inscription |
+| Contact | `http://localhost:3000/contact.html` | Coordonnées + formulaire de contact |
+
+---
+
+## Fonctionnalités
+
+### Site vitrine
+- Logo, nom et slogan du centre
+- Présentation complète (mission, vision, histoire)
+- Section **Valeurs** (Solidarité, Excellence, Équité, Innovation, Engagement, Réseau)
+- Section **Filières de formation** avec durées (6 filières disponibles)
+- Section **Témoignages** d'anciens apprenants
+- Statistiques clés (1 200+ diplômés, 95 % d'insertion, 12 filières)
+- Navbar fixe responsive avec menu burger mobile
+- Animations au scroll (reveal) et micro-interactions
+- Design responsive (desktop, tablette, mobile)
+
+### Formulaire d'inscription (page Accueil)
+- Nom et Prénom, Adresse email, Numéro de téléphone
+- Choix de filière (liste déroulante), Date de naissance
+- Validation JavaScript en temps réel + à la soumission
+- Envoi des données au serveur via `fetch` (JSON)
+- Message de succès personnalisé retourné par le serveur
+
+### Formulaire de contact (page Contact)
+- Nom et Prénom, Adresse email, Sujet du message, Message
+- Validation JavaScript en temps réel + à la soumission
+- Envoi des données au serveur via `fetch` (JSON)
+- Message de succès personnalisé retourné par le serveur
+
+---
+
+## Structure du projet
+
+```
+solidaires/
+│
+├── server.js               # Serveur HTTP Node.js (point d'entrée)
+│
+├── index.html              # Page d'accueil
+├── contact.html            # Page de contact
+├── style.css               # Feuille de styles globale
+├── script.js               # Validation JS + envoi fetch
+│
+├── data/                   # Créé automatiquement au 1er démarrage
+│   ├── inscriptions.json   # Données des inscriptions
+│   └── contacts.json       # Données des messages de contact
+│
+└── README.md               # Ce fichier
+```
+
+> **Note :** Le dossier `data/` et les fichiers `.json` sont créés automatiquement au premier démarrage du serveur. Vous n'avez pas à les créer manuellement.
+
+---
+
+## Prérequis
+
+- **Node.js** version 14 ou supérieure
+- **Aucune dépendance npm** — le projet fonctionne avec les modules natifs Node.js uniquement (`http`, `fs`, `path`)
+
+Vérifier la version de Node.js installée :
+```bash
+node --version
+```
+
+Si Node.js n'est pas installé, téléchargez-le sur [https://nodejs.org](https://nodejs.org) (version LTS recommandée).
+
+---
+
+## Installation et démarrage
+
+### 1. Cloner ou télécharger le projet
+
+```bash
+# Si vous utilisez Git
+git clone https://github.com/votre-utilisateur/solidaires-formation.git
+cd solidaires-formation
+
+# Ou simplement extraire l'archive ZIP dans un dossier
+```
+
+### 2. Lancer le serveur
+
+```bash
+node server.js
+```
+
+Vous devriez voir dans le terminal :
+
+```
+╔══════════════════════════════════════════╗
+║   LES SOLIDAIRES FORMATION — Serveur     ║
+║   http://localhost:3000                  ║
+╠══════════════════════════════════════════╣
+║   GET  /               → index.html      ║
+║   GET  /contact.html   → contact.html    ║
+║   POST /api/inscription → inscriptions   ║
+║   POST /api/contact     → contacts       ║
+╚══════════════════════════════════════════╝
+[INIT] Dossier /data créé.
+[INIT] Fichier inscriptions.json créé.
+[INIT] Fichier contacts.json créé.
+```
+
+### 3. Ouvrir le site dans le navigateur
+
+```
+http://localhost:3000
+```
+
+> ⚠️ **Important :** N'ouvrez pas les fichiers HTML en double-cliquant dessus. Les formulaires utilisent `fetch()` pour communiquer avec le serveur et nécessitent impérativement de passer par `http://localhost:3000`.
+
+### Changer le port (optionnel)
+
+Si le port 3000 est déjà utilisé sur votre machine, modifiez la ligne 14 de `server.js` :
+
+```javascript
+const PORT = 3001; // ou tout autre port disponible
+```
+
+Puis accédez au site via `http://localhost:3001`.
+
+---
+
+## Pages et routes
+
+### Routes GET — Fichiers statiques
+
+| URL | Fichier servi |
+|-----|---------------|
+| `GET /` | `index.html` |
+| `GET /contact.html` | `contact.html` |
+| `GET /style.css` | `style.css` |
+| `GET /script.js` | `script.js` |
+
+### Routes POST — API
+
+| URL | Description | Fichier de sortie |
+|-----|-------------|-------------------|
+| `POST /api/inscription` | Enregistre une inscription | `data/inscriptions.json` |
+| `POST /api/contact` | Enregistre un message | `data/contacts.json` |
+
+---
+
+## Formulaires et validation
+
+La validation est effectuée **en double** : d'abord côté client (JavaScript navigateur), puis côté serveur (Node.js), avec les mêmes règles.
+
+### Règles de validation par champ
+
+| Champ | Regex / Règle | Message d'erreur |
+|-------|---------------|------------------|
+| **Nom et Prénom** | Lettres uniquement (accents inclus), tirets et apostrophes autorisés, minimum 2 mots | `Lettres uniquement, entrez un prénom ET un nom` |
+| **Email** | Format `local@domaine.extension`, extension 2–6 lettres | `Email invalide` |
+| **Téléphone** | Indicatif pays optionnel, 8 à 15 chiffres, séparateurs autorisés (espace, `-`, `.`) | `Numéro invalide` |
+| **Filière** | Doit être l'une des 6 valeurs autorisées | `Filière invalide` |
+| **Date de naissance** | Pas dans le futur, âge minimum 16 ans | `Vous devez avoir au moins 16 ans` |
+| **Sujet** | Lettres, chiffres, ponctuation courante, 5–120 caractères | `Sujet invalide` |
+| **Message** | Tout caractère sauf `<` et `>`, 20–2 000 caractères | `Message invalide` |
+
+### Regex utilisées
+
+```javascript
+// Nom et Prénom — lettres uniquement, min. 2 mots
+/^[A-Za-zÀ-ÖØ-öø-ÿ]{2,}(?:['\- ][A-Za-zÀ-ÖØ-öø-ÿ]{2,})+$/
+
+// Email
+/^[a-zA-Z0-9]+([._+-][a-zA-Z0-9]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*\.[a-zA-Z]{2,6}$/
+
+// Téléphone
+/^(\+\d{1,3}[\s.-]?)?(\d[\s.-]?){8,14}\d$/
+
+// Sujet
+/^[A-Za-zÀ-ÖØ-öø-ÿ0-9 ,.''\-!?()«»:]{5,120}$/
+
+// Message (interdit < et >)
+/^[^<>]{20,2000}$/
+```
+
+---
+
+## API du serveur
+
+### `POST /api/inscription`
+
+**Corps de la requête (JSON) :**
+```json
+{
+  "nomPrenom":     "Koffi Mensah",
+  "email":         "koffi@example.bj",
+  "telephone":     "+229 01 23 45 67",
+  "filiere":       "informatique",
+  "dateNaissance": "2000-05-15"
+}
+```
+
+**Réponse succès (201) :**
+```json
+{
+  "succes": true,
+  "message": "Inscription enregistrée avec succès ! Bienvenue, Koffi Mensah.",
+  "id": 1717580041395
+}
+```
+
+**Réponse erreur de validation (422) :**
+```json
+{
+  "succes": false,
+  "erreurs": ["Adresse email invalide.", "Vous devez avoir au moins 16 ans."]
+}
+```
+
+---
+
+### `POST /api/contact`
+
+**Corps de la requête (JSON) :**
+```json
+{
+  "nomPrenom": "Aïcha Diallo",
+  "email":     "aicha@example.bj",
+  "sujet":     "Renseignement sur la filière Marketing",
+  "message":   "Bonjour, je souhaite avoir des informations sur les modalités d'inscription."
+}
+```
+
+**Réponse succès (201) :**
+```json
+{
+  "succes": true,
+  "message": "Message reçu, Aïcha Diallo ! Nous vous répondrons très prochainement."
+}
+```
+
+---
+
+## Stockage des données
+
+Les données sont stockées en JSON dans le dossier `data/`.
+
+### `data/inscriptions.json`
+
+```json
+[
+  {
+    "id": 1717580041395,
+    "nomPrenom": "Koffi Mensah",
+    "email": "koffi@example.bj",
+    "telephone": "+229 01 23 45 67",
+    "filiere": "informatique",
+    "dateNaissance": "2000-05-15",
+    "dateInscription": "2024-06-05T10:57:21.395Z"
+  }
+]
+```
+
+### `data/contacts.json`
+
+```json
+[
+  {
+    "id": 1717580041400,
+    "nomPrenom": "Aïcha Diallo",
+    "email": "aicha@example.bj",
+    "sujet": "Renseignement sur la filière Marketing",
+    "message": "Bonjour, je souhaite avoir des informations...",
+    "dateEnvoi": "2024-06-05T10:57:21.400Z"
+  }
+]
+```
+
+> Chaque nouvelle soumission est **ajoutée à la suite** des entrées existantes, sans jamais écraser les données précédentes.
+
+---
+
+## Sécurité
+
+| Mesure | Description |
+|--------|-------------|
+| **Validation double** | Chaque champ est validé côté client ET côté serveur avec les mêmes regex |
+| **Anti path traversal** | Les URLs contenant `../` sont bloquées avec une réponse 403 |
+| **Accès `/data/` bloqué** | Les fichiers JSON de données ne sont pas accessibles via le navigateur |
+| **Limite de taille** | Les requêtes POST sont limitées à 100 Ko pour prévenir les abus |
+| **Filières autorisées** | Le serveur vérifie que la filière soumise fait partie des valeurs autorisées |
+| **Email normalisé** | Les adresses email sont converties en minuscules avant enregistrement |
+
+---
+
+## Technologies utilisées
+
+| Technologie | Usage |
+|-------------|-------|
+| **HTML5** | Structure des pages |
+| **CSS3** | Mise en forme, animations, responsive design |
+| **JavaScript ES2020+** | Validation des formulaires, `fetch`, `async/await` |
+| **Node.js** (natif) | Serveur HTTP, lecture/écriture de fichiers |
+| **Modules natifs Node.js** | `http`, `fs`, `path` — aucune dépendance externe |
+| **Google Fonts** | Playfair Display + DM Sans |
+
+---
+
+*© 2024 Les Solidaires Formation — Tous droits réservés*

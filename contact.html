@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Les Solidaires Formation – Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="24" r="22" stroke="#E8B84B" stroke-width="2.5"/>
+            <path d="M14 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#E8B84B" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="24" cy="17" r="3.5" fill="#E8B84B"/>
+            <path d="M18 34h12M20 31h8" stroke="#E8B84B" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">Les Solidaires<br/><em>Formation</em></span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="index.html#inscription" class="btn-nav">S'inscrire</a>
+      </nav>
+      <button class="burger" onclick="toggleMenu()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Accueil</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html#inscription">S'inscrire</a>
+    </div>
+  </header>
+
+  <!-- CONTACT HERO -->
+  <section class="contact-hero">
+    <div class="hero-bg">
+      <div class="hero-circle c1"></div>
+      <div class="hero-circle c2"></div>
+    </div>
+    <div class="contact-hero-content">
+      <p class="hero-eyebrow">Nous sommes là pour vous</p>
+      <h1 class="hero-title">Contactez-<span>nous</span></h1>
+      <p class="hero-desc">Une question sur nos formations ? Un projet de partenariat ? Notre équipe vous répond avec plaisir.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT MAIN -->
+  <section class="contact-main">
+    <div class="container">
+      <div class="contact-layout">
+
+        <!-- Infos -->
+        <div class="contact-infos reveal">
+          <h2 class="section-title">Nos coordonnées</h2>
+          <p>N'hésitez pas à nous joindre par le moyen qui vous convient le mieux. Nous vous répondons dans les plus brefs délais.</p>
+
+          <div class="info-cards">
+            <div class="info-card">
+              <div class="info-icon">📍</div>
+              <div>
+                <h4>Adresse</h4>
+                <p>Cotonou, République du Bénin<br/>Quartier Akpakpa, Zone Résidentielle</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">📞</div>
+              <div>
+                <h4>Téléphone</h4>
+                <p>+229 01 XX XX XX XX<br/>Lun – Ven : 8h – 18h</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <p>contact@solidairesformation.bj<br/>info@solidairesformation.bj</p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon">🕐</div>
+              <div>
+                <h4>Horaires d'ouverture</h4>
+                <p>Lundi – Vendredi : 8h00 – 18h00<br/>Samedi : 9h00 – 13h00</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulaire -->
+        <div class="contact-form-wrapper reveal">
+          <form id="contactForm" class="form-card" novalidate>
+            <h3 class="form-title">Envoyez-nous un message</h3>
+
+            <div class="form-group">
+              <label for="nomPrenomContact">Nom et Prénom <span class="req">*</span></label>
+              <input type="text" id="nomPrenomContact" name="nomPrenomContact" placeholder="Ex : Jean Dupont" autocomplete="name"/>
+              <span class="err-msg" id="err-nomPrenomContact"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="emailContact">Adresse Email <span class="req">*</span></label>
+              <input type="email" id="emailContact" name="emailContact" placeholder="votre@email.com" autocomplete="email"/>
+              <span class="err-msg" id="err-emailContact"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="sujet">Sujet du Message <span class="req">*</span></label>
+              <input type="text" id="sujet" name="sujet" placeholder="Ex : Renseignement sur la filière Informatique"/>
+              <span class="err-msg" id="err-sujet"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Votre Message <span class="req">*</span></label>
+              <textarea id="message" name="message" rows="5" placeholder="Décrivez votre demande en détail…"></textarea>
+              <span class="err-msg" id="err-message"></span>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btnContact">
+              <span class="btn-text">Envoyer le message</span>
+              <span class="btn-icon">→</span>
+            </button>
+
+            <div class="form-success" id="successContact" style="display:none">
+              <div class="success-icon">✅</div>
+              <h4>Message envoyé !</h4>
+              <p>Merci pour votre message. Notre équipe vous répondra dans les plus brefs délais.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP PLACEHOLDER -->
+  <section class="map-section">
+    <div class="map-placeholder">
+      <div class="map-overlay">
+        <div class="map-pin">📍</div>
+        <p>Les Solidaires Formation<br/><strong>Cotonou, Bénin</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <div class="logo-icon small">
+              <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="24" cy="24" r="22" stroke="#E8B84B" stroke-width="2.5"/>
+                <path d="M14 28c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="#E8B84B" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="24" cy="17" r="3.5" fill="#E8B84B"/>
+                <path d="M18 34h12M20 31h8" stroke="#E8B84B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="brand-name">Les Solidaires<br/><em>Formation</em></span>
+          </div>
+          <p>Ensemble, construisons votre avenir professionnel avec excellence et solidarité.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigation</h4>
+          <a href="index.html">Accueil</a>
+          <a href="index.html#about">À propos</a>
+          <a href="index.html#filieres">Filières</a>
+          <a href="index.html#inscription">Inscription</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-contact">
+          <h4>Contact</h4>
+          <p>📍 Cotonou, Bénin</p>
+          <p>📞 +229 01 XX XX XX XX</p>
+          <p>✉️ contact@solidairesformation.bj</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Les Solidaires Formation. Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="server.js"></script>
+</body>
+</html>
